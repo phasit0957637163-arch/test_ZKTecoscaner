@@ -56,17 +56,30 @@ async function testConnection() {
   try {
     await zkInstance.createSocket();
 
+<<<<<<< HEAD
     // Try to get device info using supported node-zklib methods
     const info = await zkInstance.getInfo();
+=======
+    // Try to get device info
+    const firmwareVersion = await zkInstance.getFirmware().catch(() => 'Unknown');
+    const serialNumber = await zkInstance.getSerialNumber().catch(() => 'Unknown');
+>>>>>>> ea90c0c8fe74db6ad15b477edcb75b6574ee23ac
 
     connectionStatus.connected = true;
     connectionStatus.error = null;
     connectionStatus.deviceInfo = {
+<<<<<<< HEAD
       ip: zkConfig.ip,
       port: zkConfig.port,
       userCounts: info?.userCounts ?? 'Unknown',
       logCounts: info?.logCounts ?? 'Unknown',
       logCapacity: info?.logCapacity ?? 'Unknown',
+=======
+      firmware: firmwareVersion,
+      serialNumber: serialNumber,
+      ip: zkConfig.ip,
+      port: zkConfig.port,
+>>>>>>> ea90c0c8fe74db6ad15b477edcb75b6574ee23ac
     };
 
     await zkInstance.disconnect();
